@@ -6,7 +6,7 @@ SwiftRide is an enterprise-grade, smart transit bus ticketing application design
 
 ## 🛠️ Technology Stack
 *   **Backend Core**: Java 21, Spring Boot 3.3.5, Spring Security (JWT-based token authorization)
-*   **Database layer**: MySQL, Spring Data JPA (Hibernate)
+*   **Database layer**: MySQL, Spring Data JPA
 *   **PDF Generation engine**: iTextPDF 5.x
 *   **Frontend logic**: Vanilla ES6 JavaScript (token-based fetch client), Bootstrap 5, FontAwesome 6 icons
 *   **Styling**: Premium custom Vanilla CSS (featuring glassmorphism, responsive grid forms, and transition shadows)
