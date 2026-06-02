@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – SwiftRide</title>
+    
+    <!-- CSS Libs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-admin-page="dashboard">
+
+    <div class="admin-wrapper">
+        
+        <!-- Sidebar Navigation -->
+        <div class="admin-sidebar d-flex flex-column justify-content-between">
+            <div>
+                <h4 class="font-weight-bold text-center mb-4"><img src="/images/logo.png" alt="SwiftRide" style="height: 38px; margin-right: 8px; vertical-align: middle;">SwiftRide</h4>
+                <div class="text-center mb-4 border-bottom pb-3">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=4cc9f0&color=fff&size=64&bold=true" class="rounded-circle mb-2" style="width: 60px;" alt="Admin">
+                    <div class="small font-weight-bold text-white" id="admin-sidebar-name">Admin Console</div>
+                    <span class="badge bg-primary small font-size-xs">System Owner</span>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="/admin/dashboard.html" class="sidebar-link active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="/admin/buses.html" class="sidebar-link"><i class="fas fa-bus"></i> Manage Buses</a></li>
+                    <li><a href="/admin/routes.html" class="sidebar-link"><i class="fas fa-route"></i> Manage Routes</a></li>
+                    <li><a href="/admin/schedules.html" class="sidebar-link"><i class="fas fa-calendar-alt"></i> Schedules</a></li>
+                    <li><a href="/admin/bookings.html" class="sidebar-link"><i class="fas fa-ticket-alt"></i> All Bookings</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <a href="/index.html" class="btn btn-outline-light btn-sm w-100 mb-2"><i class="fas fa-home me-1"></i> Public Site</a>
+                <button class="btn btn-danger btn-sm w-100" onclick="auth.logout()"><i class="fas fa-sign-out-alt me-1"></i> Sign Out</button>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="admin-content">
+            
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="font-weight-bold text-dark m-0">System Analytics</h3>
+                <div class="text-muted small"><i class="far fa-clock me-1"></i> Live Statistics Update</div>
+            </div>
+
+            <!-- Stats Widgets Cards Grid -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card">
+                        <div>
+                            <span class="text-muted small text-uppercase">Total Bookings</span>
+                            <h3 class="font-weight-bold text-dark m-0 mt-1" id="total-bookings-count">0</h3>
+                        </div>
+                        <div class="stat-icon bg-primary text-white"><i class="fas fa-ticket-alt"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card">
+                        <div>
+                            <span class="text-muted small text-uppercase">Total Revenue</span>
+                            <h3 class="font-weight-bold text-dark m-0 mt-1" id="total-revenue-count">₹0</h3>
+                        </div>
+                        <div class="stat-icon bg-success text-white"><i class="fas fa-hand-holding-usd"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card">
+                        <div>
+                            <span class="text-muted small text-uppercase">Total Routes</span>
+                            <h3 class="font-weight-bold text-dark m-0 mt-1" id="total-routes-count">0</h3>
+                        </div>
+                        <div class="stat-icon bg-info text-white"><i class="fas fa-route"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stat-card">
+                        <div>
+                            <span class="text-muted small text-uppercase">Active Fleet</span>
+                            <h3 class="font-weight-bold text-dark m-0 mt-1" id="total-buses-count">0</h3>
+                        </div>
+                        <div class="stat-icon bg-warning text-white"><i class="fas fa-bus-alt"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Canvas Area -->
+            <div class="row mb-4">
+                <!-- Bookings Line Chart -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card p-4 border rounded-3 shadow-sm bg-white h-100">
+                        <h6 class="font-weight-bold mb-3 text-dark">Bookings Trend (Monthly)</h6>
+                        <canvas id="bookingsTrendChart" style="max-height: 280px;"></canvas>
+                    </div>
+                </div>
+                <!-- Revenue Doughnut Chart -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card p-4 border rounded-3 shadow-sm bg-white h-100">
+                        <h6 class="font-weight-bold mb-3 text-dark">Revenue Split</h6>
+                        <canvas id="revenueChart" style="max-height: 280px;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Popular Routes Bar Chart -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card p-4 border rounded-3 shadow-sm bg-white h-100">
+                        <h6 class="font-weight-bold mb-3 text-dark">Popular Travel Routes</h6>
+                        <canvas id="routePopularityChart" style="max-height: 240px;"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Recent Bookings Table -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card p-4 border rounded-3 shadow-sm bg-white h-100">
+                        <h6 class="font-weight-bold mb-3 text-dark">Recent Transactions</h6>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle small">
+                                <thead>
+                                    <tr>
+                                        <th>Ref</th>
+                                        <th>Customer</th>
+                                        <th>Bus</th>
+                                        <th>Route</th>
+                                        <th>Paid</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-bookings-tbody">
+                                    <!-- Loaded dynamically in JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Logs Button Link Widget -->
+            <div class="row mt-2">
+                <div class="col-12 text-end">
+                    <a href="/admin/logs.html" class="btn btn-outline-secondary btn-sm"><i class="fas fa-history me-1"></i> View System Audit Logs</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

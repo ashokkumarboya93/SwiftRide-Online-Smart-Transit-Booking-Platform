@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Schedules – SwiftRide</title>
+    
+    <!-- CSS Libs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-admin-page="schedules">
+
+    <div class="admin-wrapper">
+        
+        <!-- Sidebar -->
+        <div class="admin-sidebar d-flex flex-column justify-content-between">
+            <div>
+                <h4 class="font-weight-bold text-center mb-4"><img src="/images/logo.png" alt="SwiftRide" style="height: 38px; margin-right: 8px; vertical-align: middle;">SwiftRide</h4>
+                <ul class="sidebar-menu">
+                    <li><a href="/admin/dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="/admin/buses.html" class="sidebar-link"><i class="fas fa-bus"></i> Manage Buses</a></li>
+                    <li><a href="/admin/routes.html" class="sidebar-link"><i class="fas fa-route"></i> Manage Routes</a></li>
+                    <li><a href="/admin/schedules.html" class="sidebar-link active"><i class="fas fa-calendar-alt"></i> Schedules</a></li>
+                    <li><a href="/admin/bookings.html" class="sidebar-link"><i class="fas fa-ticket-alt"></i> All Bookings</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <a href="/index.html" class="btn btn-outline-light btn-sm w-100 mb-2"><i class="fas fa-home me-1"></i> Public Site</a>
+                <button class="btn btn-danger btn-sm w-100" onclick="auth.logout()"><i class="fas fa-sign-out-alt me-1"></i> Sign Out</button>
+            </div>
+        </div>
+
+        <!-- Main Schedules Content -->
+        <div class="admin-content">
+            
+            <!-- Header bar -->
+            <div class="row align-items-center justify-content-between mb-4">
+                <div class="col-sm-6">
+                    <h3 class="font-weight-bold text-dark m-0">Travel Schedules</h3>
+                </div>
+                <div class="col-sm-6 text-sm-end mt-3 mt-sm-0">
+                    <button class="btn btn-custom" onclick="openAddScheduleModal()">
+                        <i class="fas fa-plus me-1"></i> Create Schedule
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Filter bar -->
+            <div class="card p-3 border rounded-3 bg-white mb-4 shadow-sm">
+                <div class="row">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control" id="sched-search-input" placeholder="Search by bus name, cities...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedules Table -->
+            <div class="card p-4 border rounded-3 bg-white shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Schedule ID</th>
+                                <th>Bus Details</th>
+                                <th>Route</th>
+                                <th>Travel Date</th>
+                                <th>Departs</th>
+                                <th>Arrives</th>
+                                <th>Fare</th>
+                                <th>Available Seats</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sched-tbody">
+                            <!-- Loaded dynamically in JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination slots -->
+                <div id="sched-pagination" class="mt-4"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Schedule Modal Form (Add/Edit popup) -->
+    <div class="modal fade" id="schedModal" tabindex="-1" aria-labelledby="schedModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-weight-bold" id="schedModalLabel">Create Travel Schedule</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="sched-form">
+                    <div class="modal-body">
+                        <!-- Hidden ID input for update maps -->
+                        <input type="hidden" id="sched-id-input">
+
+                        <!-- Bus & Route Select Dropdowns -->
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Assign Bus Fleet</label>
+                            <select id="busId" class="form-select form-select-sm" required>
+                                <!-- Loaded dynamically in JS -->
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Assign Mapped Route</label>
+                            <select id="routeId" class="form-select form-select-sm" required>
+                                <!-- Loaded dynamically in JS -->
+                            </select>
+                        </div>
+
+                        <!-- Date & Pricing -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Travel Date</label>
+                                <input type="date" id="travelDate" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Ticket Fare (₹)</label>
+                                <input type="number" id="ticketPrice" class="form-control form-control-sm" required min="1" placeholder="e.g. 750">
+                            </div>
+                        </div>
+
+                        <!-- Timings (HH:MM format) -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Departure Time</label>
+                                <input type="time" id="departureTime" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Arrival Time</label>
+                                <input type="time" id="arrivalTime" class="form-control form-control-sm" required>
+                            </div>
+                        </div>
+
+                        <!-- Boarding / Dropping points -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Boarding Point (Comma separated)</label>
+                                <input type="text" id="boardingPoint" class="form-control form-control-sm" placeholder="e.g. Majestic, Indiranagar">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Dropping Point (Comma separated)</label>
+                                <input type="text" id="droppingPoint" class="form-control form-control-sm" placeholder="e.g. Koyambedu, Poonamallee">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-sm btn-custom px-3">Save Schedule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        // Set date inputs to today min
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('travelDate');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+        });
+    </script>
+</body>
+</html>

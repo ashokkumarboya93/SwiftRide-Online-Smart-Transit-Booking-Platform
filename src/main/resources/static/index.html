@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftRide – Online Smart Travel Booking Platform</title>
+    <meta name="description" content="Book Smarter. Travel Faster. SwiftRide offers modern, secure, and fast online bus ticket booking. Easy cancellation, verified operators, and instant PDF ticket download.">
+    <!-- Meta tags for SEO -->
+    <meta property="og:title" content="SwiftRide – Online Smart Travel Booking Platform">
+    <meta property="og:description" content="Book Smarter. Travel Faster. Safe, premium and comfortable travel.">
+    <meta property="og:type" content="website">
+
+    <!-- CSS Libs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Glassmorphic Sticky Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-custom" href="/index.html" id="nav-brand-id">
+                <img src="/images/logo.png" alt="SwiftRide" style="height: 48px; margin-right: 8px; vertical-align: middle;"> Swift<span>Ride</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center" id="main-navbar-nav">
+                    <!-- Loaded dynamically via app.js -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Text Area -->
+                <div class="col-lg-6 hero-content mb-5 mb-lg-0" data-aos="fade-right" data-aos-duration="1000">
+                    <h1>Book Smarter.<br><span>Travel Faster.</span></h1>
+                    <p class="lead">Experience India's most advanced smart travel ticketing platform. Inspired by the speed of startup transit and powered by enterprise-grade security.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#popular-routes" class="btn btn-custom px-4 py-3"><i class="fas fa-map-marked-alt me-2"></i>Explore Routes</a>
+                        <a href="#why-us" class="btn btn-custom-outline px-4 py-3"><i class="fas fa-shield-alt me-2"></i>Safety First</a>
+                    </div>
+                </div>
+                <!-- Search Box -->
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="search-card">
+                        <h4 class="font-weight-bold text-dark mb-4"><i class="fas fa-search-location text-primary me-2"></i>Find Your Bus</h4>
+                        <form action="/search-results.html" method="GET" id="search-bus-form">
+                            <!-- Source -->
+                            <div class="form-group-custom autocomplete">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" id="source-input" name="source" class="form-control form-control-custom" required placeholder="From City" autocomplete="off">
+                            </div>
+                            <!-- Destination -->
+                            <div class="form-group-custom autocomplete">
+                                <i class="fas fa-map-marker-alt text-danger"></i>
+                                <input type="text" id="dest-input" name="destination" class="form-control form-control-custom" required placeholder="To City" autocomplete="off">
+                            </div>
+                            <!-- Travel Date -->
+                            <div class="form-group-custom">
+                                <i class="fas fa-calendar-alt"></i>
+                                <input type="date" id="date-input" name="date" class="form-control form-control-custom" required>
+                            </div>
+                            <!-- Search Button -->
+                            <button type="submit" class="btn btn-custom w-100 py-3 mt-2 h5 font-weight-bold" id="search-bus-btn">
+                                <i class="fas fa-bus-alt me-2"></i> Search Buses
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-white border-bottom border-top">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-3 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="text-primary font-weight-bold mb-1">10K+</h2>
+                    <p class="text-muted m-0">Tickets Booked</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="text-primary font-weight-bold mb-1">500+</h2>
+                    <p class="text-muted m-0">Active Routes</p>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="300">
+                    <h2 class="text-primary font-weight-bold mb-1">50+</h2>
+                    <p class="text-muted m-0">Verified Operators</p>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <h2 class="text-primary font-weight-bold mb-1">99.8%</h2>
+                    <p class="text-muted m-0">On-Time Arrival</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Routes Section -->
+    <section id="popular-routes" class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-primary px-3 py-2 mb-2">Top Journeys</span>
+                <h2 class="font-weight-bold text-dark">Popular Travel Routes</h2>
+                <p class="text-muted">Choose from our list of daily smart transit routes with instant tickets.</p>
+            </div>
+            
+            <div class="row" id="popular-routes-list" data-aos="fade-up" data-aos-duration="1000">
+                <!-- Loaded dynamically via search.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-primary px-3 py-2 mb-2">Our Promise</span>
+                <h2 class="font-weight-bold text-dark">Why Travel with SwiftRide?</h2>
+                <p class="text-muted">Redefining bus travel with modern technology, luxury and safety.</p>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0" data-aos="fade-right" data-aos-duration="1000">
+                    <img src="/images/luxury_bus_interior.png" alt="Luxury Bus Interior" class="img-fluid rounded-4 shadow-lg border border-secondary" style="border-width: 4px !important;">
+                </div>
+                <div class="col-lg-7">
+                    <div class="row">
+                        <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="feature-card">
+                                <div class="feature-icon-wrapper">
+                                    <i class="fas fa-shipping-fast"></i>
+                                </div>
+                                <h5 class="font-weight-bold mb-2">Fast Booking</h5>
+                                <p class="text-muted small mb-0">Select your seat interactively and checkout with passenger details in 60 seconds.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="feature-card">
+                                <div class="feature-icon-wrapper">
+                                    <i class="fas fa-shield-virus"></i>
+                                </div>
+                                <h5 class="font-weight-bold mb-2">Safe Travel</h5>
+                                <p class="text-muted small mb-0">Track your bus real-time. Verified operators with emergency support systems.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                            <div class="feature-card">
+                                <div class="feature-icon-wrapper">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <h5 class="font-weight-bold mb-2">Verified Operators</h5>
+                                <p class="text-muted small mb-0">Partnered only with top-rated operators maintaining sanitized luxury vehicles.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                            <div class="feature-card">
+                                <div class="feature-icon-wrapper">
+                                    <i class="fas fa-undo-alt"></i>
+                                </div>
+                                <h5 class="font-weight-bold mb-2">Easy Cancellation</h5>
+                                <p class="text-muted small mb-0">Change of plans? Cancel your ticket easily up to 12 hours before departure.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bus Categories -->
+    <section class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-primary px-3 py-2 mb-2">Fleet Classes</span>
+                <h2 class="font-weight-bold text-dark">Travel in Your Comfort Style</h2>
+                <p class="text-muted">Choose comfort classes tailored to your long distance or quick shuttle needs.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="category-card">
+                        <i class="fas fa-snowflake"></i>
+                        <h6 class="font-weight-bold mb-1">AC Sleeper</h6>
+                        <p class="text-muted small m-0">Comfortable beds with full climate control.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-card">
+                        <i class="fas fa-bed"></i>
+                        <h6 class="font-weight-bold mb-1">Non-AC Sleeper</h6>
+                        <p class="text-muted small m-0">Budget-friendly sleeping berths.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-card">
+                        <i class="fas fa-couch"></i>
+                        <h6 class="font-weight-bold mb-1">Luxury Multi-Axle</h6>
+                        <p class="text-muted small m-0">Premium air-suspension reclining chairs.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="category-card">
+                        <i class="fas fa-chair"></i>
+                        <h6 class="font-weight-bold mb-1">Semi Sleeper</h6>
+                        <p class="text-muted small m-0">Standard regional shuttle comforts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom pt-5 pb-3">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="font-weight-bold mb-3"><img src="/images/logo.png" alt="SwiftRide" style="height: 38px; margin-right: 8px; vertical-align: middle;"> Swift<span>Ride</span></h5>
+                    <p class="small text-muted">SwiftRide is India's premier online smart transit booking platform, matching riders to comfortable coaches dynamically. Book smarter, travel faster.</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 col-lg-2 mb-4 mb-md-0">
+                    <h6 class="font-weight-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="/index.html" class="footer-link-custom">Home</a></li>
+                        <li><a href="#popular-routes" class="footer-link-custom">Routes</a></li>
+                        <li><a href="#why-us" class="footer-link-custom">Why Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4 col-lg-2 mb-4 mb-md-0">
+                    <h6 class="font-weight-bold mb-3">Company</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="footer-link-custom">About Us</a></li>
+                        <li><a href="#" class="footer-link-custom">Safety Policy</a></li>
+                        <li><a href="#" class="footer-link-custom">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link-custom">Terms of Use</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 col-lg-4">
+                    <h6 class="font-weight-bold mb-3">Contact Support</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li class="mb-2"><i class="fas fa-envelope me-2 text-primary"></i>support@swiftride.com</li>
+                        <li class="mb-2"><i class="fas fa-phone-alt me-2 text-primary"></i>+91 1800-123-4567</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-primary"></i>HSR Layout Sector 7, Bangalore, Karnataka</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center text-muted small">
+                &copy; 2026 SwiftRide Transportation. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap + AOS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+        
+        // Setup Date min parameter to today
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('date-input');
+            if (dateInput) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                dateInput.min = `${yyyy}-${mm}-${dd}`;
+            }
+        });
+    </script>
+    
+    <!-- Application Scripts -->
+    <script src="/js/app.js"></script>
+    <script src="/js/search.js"></script>
+</body>
+</html>

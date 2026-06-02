@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Buses – SwiftRide</title>
+    
+    <!-- CSS Libs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-admin-page="buses">
+
+    <div class="admin-wrapper">
+        
+        <!-- Sidebar -->
+        <div class="admin-sidebar d-flex flex-column justify-content-between">
+            <div>
+                <h4 class="font-weight-bold text-center mb-4"><img src="/images/logo.png" alt="SwiftRide" style="height: 38px; margin-right: 8px; vertical-align: middle;">SwiftRide</h4>
+                <ul class="sidebar-menu">
+                    <li><a href="/admin/dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="/admin/buses.html" class="sidebar-link active"><i class="fas fa-bus"></i> Manage Buses</a></li>
+                    <li><a href="/admin/routes.html" class="sidebar-link"><i class="fas fa-route"></i> Manage Routes</a></li>
+                    <li><a href="/admin/schedules.html" class="sidebar-link"><i class="fas fa-calendar-alt"></i> Schedules</a></li>
+                    <li><a href="/admin/bookings.html" class="sidebar-link"><i class="fas fa-ticket-alt"></i> All Bookings</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <a href="/index.html" class="btn btn-outline-light btn-sm w-100 mb-2"><i class="fas fa-home me-1"></i> Public Site</a>
+                <button class="btn btn-danger btn-sm w-100" onclick="auth.logout()"><i class="fas fa-sign-out-alt me-1"></i> Sign Out</button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="admin-content">
+            
+            <!-- Header bar -->
+            <div class="row align-items-center justify-content-between mb-4">
+                <div class="col-sm-6">
+                    <h3 class="font-weight-bold text-dark m-0">Manage Fleet</h3>
+                </div>
+                <div class="col-sm-6 text-sm-end mt-3 mt-sm-0">
+                    <button class="btn btn-custom" onclick="openAddBusModal()">
+                        <i class="fas fa-plus me-1"></i> Add New Bus
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Filter bar -->
+            <div class="card p-3 border rounded-3 bg-white mb-4 shadow-sm">
+                <div class="row">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control" id="bus-search-input" placeholder="Search by name, number, operator...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buses List Table -->
+            <div class="card p-4 border rounded-3 bg-white shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Bus ID</th>
+                                <th>Bus Name</th>
+                                <th>Bus Number</th>
+                                <th>Operator</th>
+                                <th>Type</th>
+                                <th>Capacity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="buses-tbody">
+                            <!-- Loaded dynamically in JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination slots -->
+                <div id="buses-pagination" class="mt-4"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bus Modal Form (Add/Edit popup) -->
+    <div class="modal fade" id="busModal" tabindex="-1" aria-labelledby="busModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title font-weight-bold" id="busModalLabel">Add Bus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="bus-form">
+                    <div class="modal-body">
+                        <!-- Hidden ID input for update maps -->
+                        <input type="hidden" id="bus-id-input">
+
+                        <!-- Bus Name & Number -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Bus Name</label>
+                                <input type="text" id="busName" class="form-control form-control-sm" required placeholder="e.g. Sleeper Deluxe">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Bus Number (Unique)</label>
+                                <input type="text" id="busNumber" class="form-control form-control-sm" required placeholder="e.g. KA-01-AB-1234">
+                            </div>
+                        </div>
+
+                        <!-- Operator & Class Type -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Operator Name</label>
+                                <input type="text" id="operatorName" class="form-control form-control-sm" required placeholder="e.g. SwiftRide Express">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Bus Comfort Class</label>
+                                <select id="busType" class="form-select form-select-sm" required>
+                                    <option value="AC_SLEEPER">AC Sleeper</option>
+                                    <option value="NON_AC_SLEEPER">Non AC Sleeper</option>
+                                    <option value="AC_SEATER">AC Seater</option>
+                                    <option value="LUXURY">Luxury Multi-Axle</option>
+                                    <option value="SEMI_SLEEPER">Semi Sleeper</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Seating Capacity -->
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Total Seating Capacity</label>
+                            <input type="number" id="totalSeats" class="form-control form-control-sm" required min="1" max="100" placeholder="e.g. 36">
+                        </div>
+
+                        <!-- Amenities -->
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Amenities (Comma separated list)</label>
+                            <textarea id="amenities" class="form-control form-control-sm" rows="3" placeholder="Wi-Fi, Charging Point, Water Bottle, Blanket"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-sm btn-custom px-3">Save Fleet Details</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
